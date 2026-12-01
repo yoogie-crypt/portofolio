@@ -335,10 +335,13 @@
     { name: "category", label: "Kategori", type: "select", options: [["web", "Web"], ["iot", "IoT"], ["ai", "AI"], ["other", "Lainnya"]], default: "web" },
     { name: "badge", label: "Label kecil", placeholder: "Contoh: Proyek Tim", max: 40 },
     { name: "sort_order", label: "Urutan", type: "number", default: 0, hint: "Angka kecil tampil lebih dulu" },
-    { name: "description", label: "Deskripsi", type: "textarea", required: true, full: true, max: 600 },
-    { name: "tags", label: "Teknologi (pisahkan dengan koma)", type: "tags", full: true, placeholder: "HTML, CSS, JavaScript", max: 300 },
-    { name: "demo_url", label: "Link demo", type: "url", placeholder: "https://" },
-    { name: "repo_url", label: "Link GitHub", type: "url", placeholder: "https://github.com/..." },
+    { name: "description", label: "Deskripsi singkat (tampil di kartu)", type: "textarea", required: true, full: true, max: 300, rows: 2 },
+    { name: "details", label: "Deskripsi lengkap (tampil di Selengkapnya)", type: "textarea", full: true, max: 3000, rows: 5, hint: "Boleh dikosongkan, nanti memakai deskripsi singkat." },
+    { name: "languages", label: "Bahasa pemrograman (pisahkan dengan koma)", type: "tags", full: true, placeholder: "HTML, CSS, JavaScript, PHP", max: 400 },
+    { name: "tools", label: "Tools & teknologi (pisahkan dengan koma)", type: "tags", full: true, placeholder: "MySQL, Vercel, Git, VS Code", max: 400 },
+    { name: "site_access", label: "Akses situs", type: "select", default: "public", options: [["public", "Publik — bisa dikunjungi"], ["admin", "Pribadi / khusus admin — tidak bisa dikunjungi"], ["none", "Belum online / lokal"]] },
+    { name: "demo_url", label: "Link situs", type: "url", placeholder: "https://...", hint: "Dipakai jika akses = Publik" },
+    { name: "repo_url", label: "Link GitHub (opsional)", type: "url", placeholder: "https://github.com/..." },
     { name: "image_url", label: "Screenshot", type: "image" },
     { name: "published", label: "Tampilkan di website", type: "checkbox", default: true },
   ];
@@ -346,7 +349,7 @@
   const editProject = (p = null) => formModal({
     title: p ? "Edit Proyek" : "Tambah Proyek",
     fields: PROJECT_FIELDS,
-    data: p ? { ...p, tags: (p.tags || []).join(", ") } : {},
+    data: p ? { ...p, languages: (p.languages || []).join(", "), tools: (p.tools || []).join(", ") } : {},
     onSave: async (v, img) => {
       let image_url = p?.image_url || null;
       if (img.file) image_url = await uploadImage(img.file);
@@ -369,7 +372,7 @@
         ${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="" loading="lazy" />` : `<span class="thumb">${esc(initials(p.title))}</span>`}
         <div class="info">
           <b>${esc(p.title)}</b>
-          <p><span class="pill">${CAT_LABEL[p.category] || p.category}</span>${p.badge ? `<span class="pill off">${esc(p.badge)}</span>` : ""}${esc((p.tags || []).join(" · "))}</p>
+          <p><span class="pill">${CAT_LABEL[p.category] || p.category}</span><span class="pill ${p.site_access === "public" ? "ok" : p.site_access === "admin" ? "warn" : "off"}">${{ public: "Publik", admin: "Khusus admin", none: "Belum online" }[p.site_access] || "Publik"}</span>${esc([...(p.languages || []), ...(p.tools || [])].join(" · "))}</p>
         </div>
         <div class="acts">
           <span class="pill ${p.published ? "ok" : "off"}">#${p.sort_order}</span>
