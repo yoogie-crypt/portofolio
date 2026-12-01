@@ -71,7 +71,7 @@
             <div class="ring ring-1"></div>
             <div class="ring ring-2"></div>
             <div class="photo-bg"></div>
-            <img src="assets/agung.webp" alt="Foto Agung Hidayat" class="photo" width="700" height="959" />
+            <img src="assets/agung.webp" alt="Foto Agung Hidayat" class="photo" width="700" height="1010" />
             <div class="float-card fc-1"><span class="fc-ico">&lt;/&gt;</span><div><b>Web Developer</b><small>HTML · CSS · JS · PHP</small></div></div>
             <div class="float-card fc-2"><span class="fc-ico ai">AI</span><div><b>AI & ML</b><small>Enthusiast</small></div></div>
             <div class="float-card fc-3"><span class="fc-ico iot">⚡</span><div><b>IoT</b><small>ESP32</small></div></div>
@@ -183,81 +183,7 @@
           <button class="filter" data-filter="ai" hidden>AI</button>
         </div>
 
-        <div class="project-grid" id="projectGrid">
-          <!-- Amory Kos -->
-          <article class="project reveal" data-cat="web">
-            <div class="p-thumb t1">
-              <div class="mock">
-                <div class="mock-bar"><i></i><i></i><i></i></div>
-                <div class="mock-body">
-                  <div class="mk-side"></div>
-                  <div class="mk-main"><span class="w60"></span><div class="mk-cards"><span></span><span></span><span></span></div><span class="w80"></span><span class="w40"></span></div>
-                </div>
-              </div>
-              <span class="p-badge">Live di VPS</span>
-            </div>
-            <div class="p-body">
-              <h3>Amory Kos</h3>
-              <p>Aplikasi web manajemen kos untuk pemilik dan penghuni. Saya deploy sendiri ke VPS Ubuntu lewat SSH dan sudah bisa diakses melalui HTTPS dari laptop maupun HP.</p>
-              <ul class="tags"><li>Web App</li><li>VPS Ubuntu</li><li>SSH</li><li>HTTPS</li></ul>
-            </div>
-          </article>
-
-          <!-- Papan Bloom -->
-          <article class="project reveal" data-cat="web" style="--d:.08s">
-            <div class="p-thumb t2">
-              <div class="mock">
-                <div class="mock-bar"><i></i><i></i><i></i></div>
-                <div class="mock-body col">
-                  <div class="mk-hero"><span class="w60"></span><span class="w40"></span></div>
-                  <div class="mk-cards three"><span></span><span></span><span></span></div>
-                </div>
-              </div>
-              <span class="p-badge">Proyek Tim</span>
-            </div>
-            <div class="p-body">
-              <h3>Papan Bloom</h3>
-              <p>Website pemesanan papan bunga yang dikembangkan bersama tim dengan metode Prototyping, lengkap dengan laporan pengembangannya.</p>
-              <ul class="tags"><li>PHP Native</li><li>MySQL</li><li>XAMPP</li><li>Prototyping</li></ul>
-            </div>
-          </article>
-
-          <!-- Smart Parcel Box -->
-          <article class="project reveal" data-cat="iot" style="--d:.04s">
-            <div class="p-thumb t3">
-              <div class="iot-art">
-                <div class="box"><span class="lid"></span><span class="lock"></span></div>
-                <div class="signal"><i></i><i></i><i></i></div>
-                <div class="chip-esp">ESP32</div>
-              </div>
-              <span class="p-badge">IoT · Kelompok</span>
-            </div>
-            <div class="p-body">
-              <h3>Smart Parcel Box</h3>
-              <p>Kotak penerima paket pintar berbasis ESP32. Mendeteksi paket dengan load cell, reed switch, dan sensor PIR, mengunci otomatis dengan solenoid, dan memantau semuanya lewat dashboard web.</p>
-              <ul class="tags"><li>ESP32</li><li>Load Cell HX711</li><li>Solenoid Lock</li><li>MySQL</li></ul>
-            </div>
-          </article>
-
-          <!-- Lab Inventory -->
-          <article class="project reveal" data-cat="web" style="--d:.12s">
-            <div class="p-thumb t4">
-              <div class="mock">
-                <div class="mock-bar"><i></i><i></i><i></i></div>
-                <div class="mock-body col">
-                  <div class="mk-row"><span class="w40"></span><span class="pill-s"></span></div>
-                  <div class="mk-table"><span></span><span></span><span></span><span></span></div>
-                </div>
-              </div>
-              <span class="p-badge">Coding Talent Challenge</span>
-            </div>
-            <div class="p-body">
-              <h3>Lab Inventory System</h3>
-              <p>Sistem inventaris dan peminjaman barang laboratorium komputer. Dibangun dengan JavaScript murni tanpa framework dan Supabase sebagai database.</p>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li></ul>
-            </div>
-          </article>
-        </div>
+        <div class="project-grid" id="projectGrid" aria-live="polite"></div>
 
         <div class="more reveal">
           <a href="https://github.com/yoogie-crypt" target="_blank" rel="noopener" class="btn btn-ghost">
@@ -389,6 +315,23 @@
       <a href="#beranda" class="to-top" aria-label="Kembali ke atas">↑</a>
     </div>
   </footer>
+
+
+  <!-- MODAL DETAIL PROYEK -->
+  <div class="pmodal" id="pmodal" hidden>
+    <div class="pmodal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button class="pm-close" data-close aria-label="Tutup">✕</button>
+      <div class="pm-thumb" id="pmThumb"></div>
+      <div class="pm-body">
+        <div class="pm-meta" id="pmMeta"></div>
+        <h3 id="pmTitle"></h3>
+        <p class="pm-desc" id="pmDesc"></p>
+        <div class="pm-section" id="pmLangWrap"><h4>Bahasa Pemrograman</h4><ul class="pm-chips" id="pmLang"></ul></div>
+        <div class="pm-section" id="pmToolWrap"><h4>Tools & Teknologi</h4><ul class="pm-chips alt" id="pmTools"></ul></div>
+        <div class="pm-actions" id="pmActions"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Email disalin ✓</div>
 

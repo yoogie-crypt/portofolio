@@ -162,31 +162,139 @@
   const GH_ICON = `<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>`;
   const EXT_ICON = `<svg viewBox="0 0 24 24" width="16" height="16"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+  // Data bawaan proyek (dipakai sebelum / tanpa database). Isi dari database akan menggantikannya.
+  const DEFAULT_PROJECTS = [
+    {
+      title: "E-Learning SMA", category: "web", badge: "Sistem Sekolah",
+      description: "Platform e-learning sekolah untuk materi, tugas, nilai, dan pengumuman, dengan akses terpisah untuk siswa, guru, dan admin.",
+      details: "Platform e-learning untuk SMA yang menyatukan materi pelajaran, pengumpulan tugas, nilai, dan pengumuman sekolah dalam satu tempat.\n\nSiswa masuk menggunakan NIS, guru menggunakan NIP atau kode guru, dan admin sekolah mengelola akun termasuk reset password. Tampilannya dibuat ringan agar tetap nyaman dipakai di koneksi internet terbatas.",
+      languages: ["HTML", "CSS", "JavaScript"], tools: ["Vercel"],
+      site_access: "public", demo_url: "https://elearning-sma1.vercel.app/login",
+    },
+    {
+      title: "Kue Ibu", category: "web", badge: "Toko Online",
+      description: "Website pre-order kue rumahan dengan keranjang belanja, checkout bertahap, dan pelacakan pesanan.",
+      details: "Website pemesanan kue rumahan dengan sistem pre-order untuk tiga kue andalan: chiffon pandan, brownies, dan lapis legit.\n\nPembeli bisa memilih kue dan jumlahnya, memasukkannya ke keranjang, lalu checkout dalam tiga langkah (data diri, pengiriman, konfirmasi) dengan pilihan pembayaran transfer bank, QRIS, atau bayar di tempat. Setiap pesanan mendapat kode untuk dilacak, dan pemilik toko mengelola pesanan lewat halaman admin. Ini adalah versi baru dari website Kue Emak dengan desain yang lebih interaktif.",
+      languages: ["HTML", "CSS", "JavaScript"], tools: ["TiDB Cloud", "Vercel"],
+      site_access: "public", demo_url: "https://kue-ibu.vercel.app/",
+    },
+    {
+      title: "Amory Kos", category: "web", badge: "Booking Kos",
+      description: "Aplikasi web kos yang ramah HP untuk melihat kamar, booking, dan membayar sewa.",
+      details: "Aplikasi web manajemen kos yang dirancang untuk dipakai dari HP. Penghuni dan calon penghuni bisa melihat daftar kamar beserta detailnya, melakukan booking, dan membayar sewa langsung dari website.\n\nSebelum di-hosting di Vercel, aplikasi ini juga pernah saya pasang sendiri di VPS Ubuntu melalui SSH dengan HTTPS.",
+      languages: ["HTML", "CSS", "JavaScript"], tools: ["Vercel"],
+      site_access: "public", demo_url: "https://amory-kos.vercel.app/",
+    },
+    {
+      title: "Papan Bloom", category: "web", badge: "Proyek Tim",
+      description: "Website pemesanan papan bunga dengan desain papan langsung di browser dan pelacakan pesanan.",
+      details: "Website pemesanan papan bunga untuk pernikahan, wisuda, dan kabar bahagia lainnya, dikembangkan bersama tim dengan metode Prototyping.\n\nPembeli bisa merancang papan sendiri dengan pratinjau langsung, termasuk pesan, warna papan, dan warna bunga tiap huruf. Setelah itu pembeli mengunggah bukti transfer dan melacak status pesanan dengan kode pesanan.",
+      languages: ["HTML", "CSS", "JavaScript"], tools: ["Vercel"],
+      site_access: "public", demo_url: "https://papan-bloom.vercel.app/",
+    },
+    {
+      title: "Lab Inventory System", category: "web", badge: "Coding Talent Challenge",
+      description: "Sistem inventaris dan peminjaman barang laboratorium komputer.",
+      details: "Sistem inventaris dan peminjaman barang laboratorium komputer yang dibuat untuk Coding Talent Challenge. Dibangun dengan JavaScript murni tanpa framework.",
+      languages: ["HTML", "CSS", "JavaScript"], tools: ["TiDB Cloud", "Vercel"],
+      site_access: "public", demo_url: "https://lab-inventory-bice.vercel.app/",
+    },
+    {
+      title: "Smart Parcel Box", category: "iot", badge: "IoT · Kelompok",
+      description: "Kotak penerima paket pintar berbasis ESP32 dengan kunci otomatis dan dashboard web untuk pemantauan.",
+      details: "Kotak penerima paket pintar berbasis ESP32. Mendeteksi paket dengan load cell, reed switch, dan sensor PIR, mengunci otomatis dengan solenoid, dan memantau semuanya lewat dashboard web yang terhubung ke database MySQL.",
+      languages: [], tools: ["ESP32", "Load Cell HX711", "Reed Switch", "Sensor PIR", "Solenoid Lock", "MySQL"],
+      site_access: "admin",
+    },
+  ];
+
+  const ACCESS = {
+    public: null,
+    admin: { icon: "🔒", text: "Tidak tersedia untuk publik", note: "Dashboard proyek ini bersifat pribadi dan hanya dapat diakses oleh admin." },
+    none: { icon: "🛠️", text: "Belum online", note: "Proyek ini dijalankan secara lokal dan belum dipublikasikan ke internet." },
+  };
+  const CAT_NAME = { web: "Web", iot: "IoT", ai: "AI", other: "Lainnya" };
+  let projectRows = [];
+
   const renderProjects = (rows) => {
+    projectRows = rows;
     const grid = $("#projectGrid");
     grid.innerHTML = rows.map((p, i) => {
-      const img = safeUrl(p.image_url), demo = safeUrl(p.demo_url), repo = safeUrl(p.repo_url);
-      const linksHtml = demo || repo
-        ? `<div class="p-links">${demo ? `<a class="p-link" href="${esc(demo)}" target="_blank" rel="noopener">${EXT_ICON} Demo</a>` : ""}${repo ? `<a class="p-link" href="${esc(repo)}" target="_blank" rel="noopener">${GH_ICON} Kode</a>` : ""}</div>`
-        : "";
+      const img = safeUrl(p.image_url);
+      const chips = [...(p.languages || []), ...(p.tools || [])];
+      const shown = chips.slice(0, 4);
+      const lock = ACCESS[p.site_access];
       return `
         <article class="project reveal" data-cat="${esc(p.category)}" style="--d:${(i % 2) * 0.08}s">
           <div class="p-thumb t${(i % 6) + 1}${img ? " has-img" : ""}">
             ${img ? `<img class="p-img" src="${esc(img)}" alt="Tampilan ${esc(p.title)}" loading="lazy" />` : mockArt(p.category, i)}
             ${p.badge ? `<span class="p-badge">${esc(p.badge)}</span>` : ""}
+            ${p.site_access === "admin" ? `<span class="p-lock" title="${esc(lock.note)}">🔒 Pribadi</span>` : ""}
           </div>
           <div class="p-body">
             <h3>${esc(p.title)}</h3>
-            <p>${esc(p.description)}</p>
-            <ul class="tags">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-            ${linksHtml}
+            <p class="p-desc">${esc(p.description)}</p>
+            <ul class="tags">${shown.map((t) => `<li>${esc(t)}</li>`).join("")}${chips.length > shown.length ? `<li class="more-tag">+${chips.length - shown.length}</li>` : ""}</ul>
+            <button class="p-more" type="button" data-idx="${i}">Selengkapnya
+              <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </div>
         </article>`;
     }).join("");
     $('.filter[data-filter="ai"]').hidden = !rows.some((p) => p.category === "ai");
+    $(".filter.active")?.click();
     observeReveal(grid);
     setCount($("#statProjects"), rows.length);
   };
+
+  // ---------- Modal detail proyek ----------
+  const pmodal = $("#pmodal");
+  let lastFocus = null;
+  const openProject = (p, i) => {
+    lastFocus = document.activeElement;
+    const img = safeUrl(p.image_url), site = safeUrl(p.demo_url), repo = safeUrl(p.repo_url);
+    $("#pmThumb").className = `pm-thumb t${(i % 6) + 1}`;
+    $("#pmThumb").innerHTML = img ? `<img src="${esc(img)}" alt="Tampilan ${esc(p.title)}" />` : mockArt(p.category, i);
+    $("#pmMeta").innerHTML = `<span class="pm-cat">${CAT_NAME[p.category] || "Proyek"}</span>${p.badge ? `<span class="pm-badge">${esc(p.badge)}</span>` : ""}`;
+    $("#pmTitle").textContent = p.title;
+    $("#pmDesc").textContent = p.details || p.description || "";
+    const fill = (wrap, list, items) => {
+      $(wrap).hidden = !items?.length;
+      $(list).innerHTML = (items || []).map((t) => `<li>${esc(t)}</li>`).join("");
+    };
+    fill("#pmLangWrap", "#pmLang", p.languages);
+    fill("#pmToolWrap", "#pmTools", p.tools);
+
+    let actions = "";
+    const lock = ACCESS[p.site_access];
+    if (p.site_access === "public" && site) {
+      actions += `<a class="btn btn-primary" href="${esc(site)}" target="_blank" rel="noopener">${EXT_ICON} Kunjungi Situs</a>`;
+    } else {
+      const l = lock || ACCESS.none;
+      actions += `<div class="pm-locked"><span>${l.icon}</span><div><b>${l.text}</b><small>${l.note}</small></div></div>`;
+    }
+    if (repo) actions += `<a class="btn btn-ghost" href="${esc(repo)}" target="_blank" rel="noopener">${GH_ICON} Lihat Kode</a>`;
+    $("#pmActions").innerHTML = actions;
+
+    pmodal.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => pmodal.classList.add("open"));
+    $(".pm-close", pmodal).focus();
+  };
+  const closeProject = () => {
+    pmodal.classList.remove("open");
+    document.body.style.overflow = "";
+    setTimeout(() => { pmodal.hidden = true; }, reduceMotion ? 0 : 300);
+    lastFocus?.focus();
+  };
+  $("#projectGrid").addEventListener("click", (e) => {
+    const btn = e.target.closest(".p-more");
+    if (btn) openProject(projectRows[+btn.dataset.idx], +btn.dataset.idx);
+  });
+  pmodal.addEventListener("click", (e) => { if (e.target === pmodal || e.target.closest("[data-close]")) closeProject(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !pmodal.hidden) closeProject(); });
+
+  renderProjects(DEFAULT_PROJECTS);
 
   const renderSkills = (rows) => {
     ["web", "iot", "tools"].forEach((cat) => {

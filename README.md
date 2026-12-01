@@ -63,6 +63,13 @@ Tab **Deployments** → titik tiga pada deploy terakhir → **Redeploy**, supaya
 - Website: `https://nama-proyek.vercel.app`
 - Admin: `https://nama-proyek.vercel.app/admin`
 
+## Update data proyek (Desember 2026)
+Database yang sudah ada perlu dilengkapi dengan kolom baru (detail, bahasa, tools, akses situs) dan proyek baru (E-Learning SMA, Kue Ibu):
+1. Buka Neon, lalu **SQL Editor**.
+2. Tempel seluruh isi `db/schema.sql` yang baru, lalu klik **Run**.
+
+Aman dijalankan ulang: proyek yang sudah kamu ubah lewat panel admin tidak akan ditimpa.
+
 ## Menjalankan di laptop (opsional)
 ```bash
 npm i -g vercel
