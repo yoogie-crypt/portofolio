@@ -5,7 +5,7 @@ export default async function handler(req, res) {
   if (!method(req, res, ["GET"])) return;
   try {
     const [projects, skills, experiences, testimonials] = await Promise.all([
-      q(`select id, title, description, category, badge, tags, image_url, demo_url, repo_url
+      q(`select id, title, description, details, category, badge, languages, tools, site_access, image_url, demo_url, repo_url
            from projects where published order by sort_order, created_at desc`),
       q(`select name, category from skills order by sort_order, created_at`),
       q(`select period, title, organization, description

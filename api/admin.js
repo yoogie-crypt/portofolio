@@ -25,8 +25,10 @@ const RESOURCES = {
     create: true,
     required: ["title", "description"],
     fields: {
-      title: need(120), description: (v) => cleanMultiline(v, 600), category: oneOf("web", "iot", "ai", "other"),
-      badge: str(40), tags, image_url: url, demo_url: url, repo_url: url, sort_order: int, published: bool,
+      title: need(120), description: (v) => cleanMultiline(v, 300), details: text(3000),
+      category: oneOf("web", "iot", "ai", "other"), badge: str(40), languages: tags, tools: tags,
+      site_access: oneOf("public", "admin", "none"), image_url: url, demo_url: url, repo_url: url,
+      sort_order: int, published: bool,
     },
   },
   skills: {
